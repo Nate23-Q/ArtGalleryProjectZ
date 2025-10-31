@@ -23,13 +23,23 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (userData, userRole, token) => {
-    setUser(userData);
-    setRole(userData.role === "artist" ? "Artist" : "Collector");
-    setIsLoggedIn(true);
-    localStorage.setItem('user', JSON.stringify(userData));
-    localStorage.setItem('role', userData.role); // Store lowercase role for consistency
-    if (token) {
-      localStorage.setItem('token', token);
+    try {
+      console.log('Login called with:', { userData, userRole, token });
+      if (!userData || !userData.role) {
+        throw new Error('Invalid user data provided to login function');
+      }
+      setUser(userData);
+      setRole(userData.role === "artist" ? "Artist" : "Collector");
+      setIsLoggedIn(true);
+      localStorage.setItem('user', JSON.stringify(userData));
+      localStorage.setItem('role', userData.role); // Store lowercase role for consistency
+      if (token) {
+        localStorage.setItem('token', token);
+      }
+      console.log('Login successful');
+    } catch (error) {
+      console.error('Error in login function:', error);
+      throw error;
     }
   };
 

@@ -23,7 +23,7 @@ def create_app(config_object=None):
     # Configure JWT
     @jwt.user_identity_loader
     def user_identity_lookup(user):
-        return str(user.id)
+        return user
 
     @jwt.user_lookup_loader
     def user_lookup_callback(_jwt_header, jwt_data):

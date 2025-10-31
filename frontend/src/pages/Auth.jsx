@@ -45,9 +45,14 @@ export default function Auth({ initialMode = "login" }) {
         }),
       });
 
-      login(data.user, data.user.role, data.access_token);
-      navigate(role === 'Artist' ? '/dashboard/artist' : '/dashboard/collector');
+      if (data && data.user && data.access_token) {
+        login(data.user, data.user.role, data.access_token);
+        navigate(data.user.role === 'artist' ? '/dashboard/artist' : '/dashboard/collector');
+      } else {
+        setError('Invalid response from server');
+      }
     } catch (err) {
+      console.error('Login error:', err);
       setError(err.message || 'Network error. Please try again.');
     }
   };

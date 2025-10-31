@@ -29,7 +29,12 @@ export const apiRequest = async (endpoint, options = {}) => {
 
   try {
     const response = await fetch(url, config);
-    const data = await response.json().catch(() => null);
+    let data;
+    try {
+      data = await response.json();
+    } catch (jsonError) {
+      data = null;
+    }
 
     if (!response.ok) {
       throw new ApiError(
